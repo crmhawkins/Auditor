@@ -1,0 +1,78 @@
+================================================================================
+LISTA DE ARCHIVOS PARA COPIAR AL SERVIDOR
+================================================================================
+
+Copia estos archivos al servidor usando SCP, Git, o manualmente:
+
+ARCHIVOS PRINCIPALES (OBLIGATORIOS):
+  ✓ auditor.py
+  ✓ config.py
+  ✓ email_sender.py
+  ✓ monitor_ia_local.py
+  ✓ monitor_ollama.py
+  ✓ requirements.txt
+
+SCRIPTS DE EJECUCIÓN:
+  ✓ run_auditor.sh
+  ✓ run_service.sh
+  ✓ run_service.py
+
+ARCHIVOS DE CONFIGURACIÓN:
+  ✓ env.example
+
+SCRIPTS DE INSTALACIÓN Y UTILIDADES:
+  ✓ verificar_archivos.sh
+  ✓ setup.sh
+  ✓ install.py
+  ✓ test_install.py
+  ✓ auditor-ia.service
+
+================================================================================
+MÉTODO 1: USAR SCP DESDE WINDOWS (PowerShell o CMD)
+================================================================================
+
+Desde PowerShell o CMD en tu máquina Windows:
+
+scp auditor.py config.py email_sender.py monitor_ia_local.py monitor_ollama.py root@serveria:/srv/monitor/
+scp requirements.txt run_auditor.sh run_service.sh run_service.py root@serveria:/srv/monitor/
+scp env.example verificar_archivos.sh setup.sh install.py root@serveria:/srv/monitor/
+scp test_install.py auditor-ia.service root@serveria:/srv/monitor/
+
+O usa el script: copiar_al_servidor.bat root@serveria:/srv/monitor
+
+================================================================================
+MÉTODO 2: USAR GIT EN EL SERVIDOR
+================================================================================
+
+Si tienes el repositorio en Git:
+
+cd /srv
+git clone <url-del-repositorio> monitor
+cd monitor
+bash setup.sh
+
+================================================================================
+MÉTODO 3: CREAR UN ARCHIVO TAR
+================================================================================
+
+En tu máquina local (Linux/Mac):
+
+tar czf monitor.tar.gz auditor.py config.py email_sender.py monitor_ia_local.py monitor_ollama.py requirements.txt run_auditor.sh run_service.sh run_service.py env.example verificar_archivos.sh setup.sh install.py test_install.py auditor-ia.service
+
+Luego copia el tar.gz al servidor:
+
+scp monitor.tar.gz root@serveria:/srv/
+
+Y en el servidor:
+
+cd /srv/monitor
+tar xzf ../monitor.tar.gz
+
+================================================================================
+MÉTODO 4: COPIAR MANUALMENTE
+================================================================================
+
+Copia cada archivo uno por uno usando el método que prefieras
+(SFTP, SCP, WinSCP, FileZilla, etc.)
+
+================================================================================

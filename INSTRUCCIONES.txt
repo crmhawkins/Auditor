@@ -1,0 +1,125 @@
+================================================================================
+INSTRUCCIONES DE INSTALACIÓN - SISTEMA DE AUDITORÍA IA
+================================================================================
+
+Este sistema monitorea Ollama en tu servidor de IA y envía alertas por email
+cuando detecta problemas (IA caída, modelos bloqueados en Deleting/Stopping).
+
+================================================================================
+PASO 1: INSTALACIÓN AUTOMÁTICA
+================================================================================
+
+Linux/Mac:
+  bash setup.sh
+  O
+  python3 install.py
+
+Windows:
+  setup.bat
+  O
+  python install.py
+
+================================================================================
+PASO 2: CONFIGURACIÓN
+================================================================================
+
+1. Edita el archivo .env con tus configuraciones:
+   - Configuración de email (SMTP_SERVER, SMTP_USER, SMTP_PASSWORD, etc.)
+   - Intervalo de auditoría (INTERVALO_AUDITORIA)
+   - Configuración de Ollama si es necesario
+
+2. Prueba la instalación:
+   python3 test_install.py
+   (o python test_install.py en Windows)
+
+================================================================================
+PASO 3: EJECUCIÓN
+================================================================================
+
+Modo Prueba (se detiene con Ctrl+C):
+  python3 auditor.py
+  (o python auditor.py en Windows)
+
+Modo Servicio (con reinicio automático):
+  python3 run_service.py
+  (o python run_service.py en Windows)
+
+================================================================================
+PASO 4: INSTALAR COMO SERVICIO DEL SISTEMA
+================================================================================
+
+LINUX (systemd):
+  1. Copia el servicio:
+     sudo cp auditor-ia.service /etc/systemd/system/
+  
+  2. Recarga systemd:
+     sudo systemctl daemon-reload
+  
+  3. Habilita el servicio (inicio automático):
+     sudo systemctl enable auditor-ia.service
+  
+  4. Inicia el servicio:
+     sudo systemctl start auditor-ia.service
+  
+  5. Verifica el estado:
+     sudo systemctl status auditor-ia.service
+  
+  6. Ver los logs:
+     sudo journalctl -u auditor-ia.service -f
+
+WINDOWS (Task Scheduler):
+  1. Abre el Programador de tareas (Task Scheduler)
+  2. Crea una tarea básica
+  3. Configura:
+     - Nombre: "Auditoría IA"
+     - Trigger: Al iniciar sesión / Al iniciar el equipo
+     - Acción: Iniciar un programa
+     - Programa: python (o ruta completa a python.exe)
+     - Argumentos: run_service.py
+     - Iniciar en: (ruta del directorio del proyecto)
+  4. Marca "Ejecutar con privilegios más altos" si es necesario
+
+================================================================================
+VERIFICACIÓN
+================================================================================
+
+El sistema verificará:
+- Que Ollama esté funcionando (mediante 'ollama ps')
+- Que no haya modelos bloqueados en estado Deleting/Stopping
+- Enviará emails cuando detecte problemas
+
+Para verificar manualmente:
+  ollama ps
+  ollama list
+
+================================================================================
+SOLUCIÓN DE PROBLEMAS
+================================================================================
+
+1. Error "ollama: command not found"
+   - Asegúrate de que Ollama esté instalado
+   - Verifica que 'ollama' esté en el PATH del sistema
+
+2. No se envían emails
+   - Verifica la configuración SMTP en .env
+   - Para Gmail, usa una "Contraseña de aplicación" en lugar de tu contraseña normal
+   - Verifica que EMAIL_FROM y EMAIL_TO estén correctos
+
+3. El servicio no inicia
+   - Verifica los logs: sudo journalctl -u auditor-ia.service -n 50
+   - Verifica que el archivo .env exista y esté configurado
+   - Verifica los permisos del usuario que ejecuta el servicio
+
+4. El sistema no detecta problemas
+   - Verifica que 'ollama ps' funcione correctamente
+   - Revisa los logs del sistema
+   - Aumenta el INTERVALO_AUDITORIA si es necesario
+
+================================================================================
+CONTACTO Y SOPORTE
+================================================================================
+
+Para más información, revisa los archivos del proyecto o consulta la
+documentación de Ollama: https://ollama.ai
+
+================================================================================
